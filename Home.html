@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Aller au contenu</a>
   <header class="site-header">
-    <a class="brand" href="#accueil" aria-label="NOVA neuf, accueil">
+    <a class="brand" href="#accueil" aria-label="NOVA neuf, accueil" data-i18n-aria="brand.home">
       <span class="brand-mark" aria-hidden="true">N</span>
       <span>NOVA<span class="brand-slash">//</span>9</span>
     </a>
@@ -23,38 +24,48 @@
     </button>
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="#histoire">Le vaisseau</a>
-      <a href="#apprendre">Les maths</a>
-      <a href="#missions">Missions</a>
-      <a class="nav-cta" href="#missions">Entrer en mission <span aria-hidden="true">↗</span></a>
+      <a href="#histoire" data-i18n="nav.story">Le vaisseau</a>
+      <a href="#apprendre" data-i18n="nav.maths">Les maths</a>
+      <a href="#missions" data-i18n="nav.missions">Missions</a>
+      <a class="nav-cta" href="#missions" data-i18n-html="nav.enter">Entrer en mission <span aria-hidden="true">↗</span></a>
+      <div class="utility-controls" role="group" aria-label="Préférences d’affichage">
+        <button class="utility-button theme-toggle" type="button" aria-label="Activer le mode clair" title="Activer le mode clair">
+          <span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Mode clair</span>
+        </button>
+        <div class="text-size-controls" role="group" aria-label="Taille du texte">
+          <button class="utility-button text-size-button" type="button" data-size="smaller" aria-label="Réduire le texte" title="Réduire le texte">A−</button>
+          <button class="utility-button text-size-button" type="button" data-size="larger" aria-label="Agrandir le texte" title="Agrandir le texte">A+</button>
+        </div>
+        <button class="utility-button language-toggle" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+      </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="accueil">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> HORREUR SPATIALE · ANALYSE DE FONCTIONS</p>
-        <h1>Le signal<br>vient de <span>vous.</span></h1>
-        <p class="hero-description">Seul·e à bord du vaisseau Orphée, réactive les systèmes en analysant des fonctions. Quelque chose se déplace dans les coursives. Ne coupe pas les calculs.</p>
+        <p class="eyebrow"><span class="status-dot"></span> <span data-i18n="hero.eyebrow">HORREUR SPATIALE · MATHS</span></p>
+        <h1 data-i18n-html="hero.heading">Le signal<br>vient de <span>vous.</span></h1>
+        <p class="hero-description" data-i18n="hero.description">À bord de l’Orphée, réactive les systèmes en résolvant des énigmes sur les fonctions. Une présence rôde dans les coursives.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#missions">Découvrir les missions <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#apprendre"><span class="play-icon" aria-hidden="true">＋</span> Apprendre en jouant</a>
+          <a class="button button-dark" href="#missions" data-i18n-html="hero.discover">Découvrir les missions <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#apprendre"><span class="play-icon" aria-hidden="true">＋</span> <span data-i18n="hero.learn">Apprendre en jouant</span></a>
         </div>
         <div class="hero-note">
           <span class="note-line"></span>
-          <p>Pour les <strong>14–16 ans</strong><br>Maths · Suspense · Survie</p>
+          <p data-i18n-html="hero.note">Dès <strong>14 ans</strong><br>Maths · Suspense</p>
         </div>
       </div>
 
-      <div class="hero-art" role="img" aria-label="Coursive sombre du vaisseau Orphée, écran d'analyse de fonction et lumière d'alerte rouge">
+      <div class="hero-art" role="img" aria-label="Coursive sombre du vaisseau Orphée, écran d'analyse de fonction et lumière d'alerte rouge" data-i18n-aria="art.alt">
         <div class="art-grid"></div>
-        <div class="art-label art-label-top"><span class="signal"></span> ORPHÉE · PONT B</div>
+        <div class="art-label art-label-top"><span class="signal"></span> <span data-i18n="art.location">ORPHÉE · PONT B</span></div>
         <div class="corridor corridor-left"></div>
         <div class="corridor corridor-right"></div>
         <div class="corridor corridor-floor"></div>
         <div class="hatch"><span></span><i></i></div>
         <div class="console">
-          <div class="console-top"><span>ANALYSE // F-09</span><span>● EN LIGNE</span></div>
+          <div class="console-top"><span data-i18n="art.analysis">ANALYSE // F-09</span><span data-i18n="art.online">● EN LIGNE</span></div>
           <svg class="graph" viewBox="0 0 220 118" role="presentation" aria-hidden="true">
             <path class="graph-grid" d="M0 29.5H220M0 59H220M0 88.5H220M44 0V118M88 0V118M132 0V118M176 0V118"/>
             <path class="graph-axis" d="M12 60H212M110 8V110"/>
@@ -65,70 +76,66 @@
         </div>
         <div class="warning-light"></div>
         <div class="shadow-figure"><span></span></div>
-        <div class="art-label art-label-bottom"><span class="signal"></span> PRÉSENCE DÉTECTÉE</div>
-        <span class="art-index">JOUR 09 · 03:17</span>
+        <div class="art-label art-label-bottom"><span class="signal"></span> <span data-i18n="art.detected">PRÉSENCE DÉTECTÉE</span></div>
+        <span class="art-index" data-i18n="art.index">JOUR 09 · 03:17</span>
       </div>
-      <a class="scroll-cue" href="#histoire"><span></span> Entrer dans le vaisseau</a>
     </section>
 
     <section class="intro-section" id="histoire">
-      <div class="section-kicker">01 — JOUR DE BORD 09</div>
+      <div class="section-kicker" data-i18n="story.kicker">01 — L’HISTOIRE</div>
       <div class="intro-content">
-        <h2>Un vaisseau perdu.<br><span>Un signal étrange.</span></h2>
+        <h2 data-i18n-html="story.heading">Un vaisseau perdu.<br><span>Un signal étrange.</span></h2>
         <div class="intro-text">
-          <p>L'Orphée ne répond plus. Les portes sont verrouillées, le réacteur faiblit et les écrans affichent des courbes inconnues. Pour avancer, il faudra comprendre ce qu'elles racontent — avant que la chose à bord ne vous trouve.</p>
-          <a class="text-link text-link-dark" href="#missions">Explorer les secteurs <span aria-hidden="true">↗</span></a>
+          <p data-i18n="story.description">L’Orphée est à la dérive. Déchiffre les courbes et relance les systèmes avant que la présence à bord ne te trouve.</p>
+          <a class="text-link text-link-dark" href="#missions" data-i18n-html="story.explore">Explorer les secteurs <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="world-cards">
         <article class="world-card world-card-pink">
-          <div class="card-number">SECTEUR 01</div>
+          <div class="card-number" data-i18n="story.sector1">SECTEUR 01</div>
           <div class="card-visual visual-bridge" aria-hidden="true"><span></span><span></span><i></i></div>
-          <h3>Le pont de commandement</h3>
-          <p>Lis la courbe. Rétablis le cap.</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3 data-i18n="story.bridge">Le pont de commandement</h3>
+          <p data-i18n="story.bridgeCopy">Lis la courbe pour retrouver le cap.</p>
         </article>
         <article class="world-card world-card-yellow">
-          <div class="card-number">SECTEUR 02</div>
+          <div class="card-number" data-i18n="story.sector2">SECTEUR 02</div>
           <div class="card-visual visual-reactor" aria-hidden="true"><span></span><span></span><i></i></div>
-          <h3>Le cœur du réacteur</h3>
-          <p>Repère les variations avant la surchauffe.</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3 data-i18n="story.reactor">Le cœur du réacteur</h3>
+          <p data-i18n="story.reactorCopy">Repère les variations avant la surchauffe.</p>
         </article>
         <article class="world-card world-card-blue">
-          <div class="card-number">SECTEUR 03</div>
+          <div class="card-number" data-i18n="story.sector3">SECTEUR 03</div>
           <div class="card-visual visual-airlock" aria-hidden="true"><span></span><span></span><i></i></div>
-          <h3>Le sas des communications</h3>
-          <p>Trouve le domaine. Décode le message.</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
+          <h3 data-i18n="story.airlock">Le sas des communications</h3>
+          <p data-i18n="story.airlockCopy">Décode le signal grâce au domaine.</p>
         </article>
       </div>
     </section>
 
     <section class="gameplay-section" id="apprendre">
-      <div class="section-kicker">02 — LES MATHS SONT VOTRE ÉQUIPEMENT</div>
+      <div class="section-kicker" data-i18n="maths.kicker">02 — LES NOTIONS CLÉS</div>
       <div class="gameplay-heading">
-        <h2>Comprendre la courbe.<br><span>Garder le contrôle.</span></h2>
-        <p>Pas de cours magistral : chaque notion devient une énigme de survie. Observe, déduis, puis utilise les maths pour continuer.</p>
+        <h2 data-i18n-html="maths.heading">Les maths pour<br><span>survivre à bord.</span></h2>
+        <p data-i18n="maths.description">Trois notions pour reprendre le contrôle du vaisseau.</p>
       </div>
       <div class="feature-grid">
         <article class="feature">
           <span class="feature-icon icon-move" aria-hidden="true">Dₓ</span>
-          <span class="feature-count">COMPÉTENCE 01</span>
-          <h3>Déterminer le domaine</h3>
-          <p>Identifie les valeurs possibles de x pour déverrouiller les commandes du vaisseau.</p>
+          <span class="feature-count" data-i18n="maths.skill1">COMPÉTENCE 01</span>
+          <h3 data-i18n="maths.domain">Déterminer le domaine</h3>
+          <p data-i18n="maths.domainCopy">Trouve les valeurs possibles de x pour déverrouiller les commandes.</p>
         </article>
         <article class="feature">
           <span class="feature-icon icon-shift" aria-hidden="true">↗</span>
-          <span class="feature-count">COMPÉTENCE 02</span>
-          <h3>Étudier les variations</h3>
-          <p>Repère où la fonction augmente ou diminue pour stabiliser le réacteur.</p>
+          <span class="feature-count" data-i18n="maths.skill2">COMPÉTENCE 02</span>
+          <h3 data-i18n="maths.variations">Étudier les variations</h3>
+          <p data-i18n="maths.variationsCopy">Repère où la fonction monte ou descend pour stabiliser le réacteur.</p>
         </article>
         <article class="feature">
           <span class="feature-icon icon-choice" aria-hidden="true">ƒ</span>
-          <span class="feature-count">COMPÉTENCE 03</span>
-          <h3>Lire une représentation</h3>
-          <p>Interprète courbes, maximums et minimums pour retrouver la source du signal.</p>
+          <span class="feature-count" data-i18n="maths.skill3">COMPÉTENCE 03</span>
+          <h3 data-i18n="maths.graph">Lire une représentation</h3>
+          <p data-i18n="maths.graphCopy">Lis les courbes et leurs extrêmes pour localiser le signal.</p>
         </article>
       </div>
     </section>
@@ -142,19 +149,18 @@
         <span class="closing-star star-two">✦</span>
       </div>
       <div class="closing-copy">
-        <p class="eyebrow">TRANSMISSION ENTRANTE · SOURCE INCONNUE</p>
-        <h2>Le vaisseau compte<br>sur vos fonctions.</h2>
-        <p>NOVA//9 — un jeu d'horreur spatial pour apprendre l'analyse de fonctions, dès 14 ans.</p>
-        <a class="button button-lime" href="#accueil">Monter à bord <span aria-hidden="true">↑</span></a>
+        <p class="eyebrow" data-i18n="closing.eyebrow">À TOI DE JOUER</p>
+        <h2 data-i18n-html="closing.heading">Prêt·e à monter<br>à bord ?</h2>
+        <p data-i18n="closing.description">Un jeu d’horreur spatial pour apprendre les fonctions. Dès 14 ans.</p>
+        <a class="button button-lime" href="#accueil" data-i18n-html="closing.board">Monter à bord <span aria-hidden="true">↑</span></a>
       </div>
-      <div class="closing-stamp" aria-hidden="true">NIVEAU<br>DE PEUR <span>09</span></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#accueil"><span class="brand-mark" aria-hidden="true">N</span><span>NOVA<span class="brand-slash">//</span>9</span></a>
-    <p>Survivre est une question de fonction.</p>
-    <a class="footer-top" href="#accueil">Retour au sas ↑</a>
+    <p data-i18n="footer.tagline">Survivre est une question de fonction.</p>
+    <a class="footer-top" href="#accueil" data-i18n="footer.top">Retour au sas ↑</a>
   </footer>
 
   <script src="script.js"></script>
